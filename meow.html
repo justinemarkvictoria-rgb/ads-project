@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Warning</title>
+<style>
+    body {
+        margin: 0;
+        background: black;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+    }
+
+    .popup {
+        position: absolute;
+        width: 280px;
+        background: white;
+        border: 2px solid #999;
+        box-shadow: 5px 5px 15px rgba(0,0,0,0.5);
+    }
+
+    .titlebar {
+        background: #d32f2f;
+        color: white;
+        padding: 8px;
+        font-weight: bold;
+    }
+
+    .content {
+        padding: 20px;
+        color: black;
+        text-align: center;
+    }
+
+    button {
+        margin-top: 15px;
+        padding: 8px 20px;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+
+<script>
+function createPopup() {
+    const popup = document.createElement("div");
+    popup.className = "popup";
+
+    popup.style.left = Math.random() * (window.innerWidth - 300) + "px";
+    popup.style.top = Math.random() * (window.innerHeight - 200) + "px";
+
+    popup.innerHTML = `
+        <div class="titlebar">⚠ Virus Detected</div>
+        <div class="content">
+            Your computer has been infected!<br>
+            Immediate action required.
+            <br>
+            <button onclick="closePopup(this)">Fix Now</button>
+        </div>
+    `;
+
+    document.body.appendChild(popup);
+}
+
+function closePopup(btn) {
+    btn.closest(".popup").remove();
+
+    for (let i = 0; i < 3; i++) {
+        createPopup();
+    }
+}
+
+for (let i = 0; i < 3; i++) {
+    createPopup();
+}
+</script>
+
+</body>
+</html>
